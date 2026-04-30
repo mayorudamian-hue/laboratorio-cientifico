@@ -1,0 +1,73 @@
+[
+  {
+    "id": "luna-modelo",
+    "titulo": "Modelo Tierra-Luna en el aula",
+    "pregunta": "Si representas la Tierra con una esfera de 10 cm de diámetro, ¿a qué distancia debería estar la Luna en el modelo?",
+    "contexto": "La misión trabaja con proporciones. Antes de calcular, imagina la escena y decide si la Luna quedaría cerca de la esfera o al otro extremo del aula.",
+    "nivel": "Intermedio",
+    "unidadRespuesta": "cm",
+    "constantes": ["universo.distanciaTierraLunaKm", "universo.diametroTierraKm"],
+    "prediccion": {
+      "preguntas": [
+        {
+          "id": "estimacion",
+          "label": "Tu distancia estimada",
+          "tipo": "number",
+          "unidad": "cm",
+          "min": 1,
+          "placeholder": "Ej: 250"
+        },
+        {
+          "id": "razonamiento",
+          "label": "¿Por qué elegiste esa distancia?",
+          "tipo": "textarea",
+          "minLength": 20,
+          "placeholder": "Explica tu intuición antes de calcular."
+        }
+      ]
+    },
+    "guia": [
+      {
+        "titulo": "Identifica la escala",
+        "relacion": "diámetro real de la Tierra → diámetro del modelo",
+        "operacion": "dividir para encontrar cuántos kilómetros representa cada centímetro",
+        "pista": "Usa el diámetro real de la Tierra y los 10 cm del modelo. Todavía no uses la distancia a la Luna."
+      },
+      {
+        "titulo": "Aplica la misma escala",
+        "relacion": "distancia real Tierra-Luna → distancia del modelo",
+        "operacion": "convertir y escalar",
+        "pista": "La distancia Tierra-Luna debe reducirse con el mismo factor que usaste para el diámetro terrestre."
+      },
+      {
+        "titulo": "Interpreta la escena",
+        "relacion": "centímetros del modelo → espacio físico del aula",
+        "operacion": "convertir centímetros a metros si te ayuda",
+        "pista": "Pregunta clave: ¿cabe en una mesa, en el aula o en un pasillo?"
+      }
+    ],
+    "modelo": {
+      "tipo": "proporcion",
+      "expresion": "distanciaModelo = distanciaReal * diametroModelo / diametroReal",
+      "variables": {
+        "distanciaReal": "universo.distanciaTierraLunaKm",
+        "diametroReal": "universo.diametroTierraKm",
+        "diametroModelo": 10
+      },
+      "resultado": 301.68,
+      "tolerancia": 15
+    },
+    "experienciaReal": {
+      "titulo": "Prueba con pasos",
+      "actividad": "Marca la Tierra con una pelota de 10 cm. Mide aproximadamente 3 m desde ella y coloca una bolita como Luna. Observa si tu predicción inicial la ubicaba demasiado cerca o demasiado lejos."
+    },
+    "funciones": {
+      "variable": "diámetro del modelo terrestre",
+      "unidadVariable": "cm",
+      "salida": "distancia Tierra-Luna del modelo",
+      "unidadSalida": "cm",
+      "expresion": "f(x) = x · distanciaReal / diametroReal",
+      "rango": { "min": 2, "max": 30, "paso": 1 }
+    }
+  }
+]

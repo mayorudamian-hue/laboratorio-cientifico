@@ -1,0 +1,66 @@
+[
+  {
+    "id": "bicicleta-tiempo",
+    "titulo": "Una bicicleta cruza el barrio",
+    "pregunta": "Una bicicleta urbana avanza a 15 km/h. ¿Cuánto tarda aproximadamente en recorrer 2 km?",
+    "contexto": "Antes del cálculo, decide si parece un viaje de segundos, minutos o casi una hora.",
+    "nivel": "Intermedio",
+    "unidadRespuesta": "min",
+    "constantes": ["fisica.velocidadBicicletaUrbanaKmH"],
+    "prediccion": {
+      "preguntas": [
+        {
+          "id": "estimacion",
+          "label": "Tu tiempo estimado",
+          "tipo": "number",
+          "unidad": "min",
+          "min": 1,
+          "placeholder": "Ej: 10"
+        },
+        {
+          "id": "razonamiento",
+          "label": "¿Qué experiencia cotidiana comparaste?",
+          "tipo": "textarea",
+          "minLength": 20,
+          "placeholder": "Piensa en caminar, pedalear o cruzar unas cuadras."
+        }
+      ]
+    },
+    "guia": [
+      {
+        "titulo": "Usa la relación del movimiento",
+        "relacion": "tiempo = distancia / velocidad",
+        "operacion": "dividir",
+        "pista": "Si la velocidad está en km/h y la distancia en km, primero obtendrás horas."
+      },
+      {
+        "titulo": "Convierte horas a minutos",
+        "relacion": "1 hora → 60 minutos",
+        "operacion": "multiplicar",
+        "pista": "El resultado en horas probablemente será una fracción de hora."
+      }
+    ],
+    "modelo": {
+      "tipo": "movimiento",
+      "expresion": "tiempoMin = distanciaKm / velocidadKmH * 60",
+      "variables": {
+        "distanciaKm": 2,
+        "velocidadKmH": "fisica.velocidadBicicletaUrbanaKmH"
+      },
+      "resultado": 8,
+      "tolerancia": 1.5
+    },
+    "experienciaReal": {
+      "titulo": "Medición segura",
+      "actividad": "Mide un trayecto corto y cronometra un recorrido a velocidad tranquila. Luego compara si el modelo de velocidad constante se acerca a tu experiencia."
+    },
+    "funciones": {
+      "variable": "distancia recorrida",
+      "unidadVariable": "km",
+      "salida": "tiempo",
+      "unidadSalida": "min",
+      "expresion": "f(x) = x / velocidadKmH · 60",
+      "rango": { "min": 0.5, "max": 8, "paso": 0.5 }
+    }
+  }
+]

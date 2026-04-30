@@ -1,0 +1,67 @@
+[
+  {
+    "id": "nucleo-celula",
+    "titulo": "El núcleo dentro de una célula gigante",
+    "pregunta": "Si una célula animal de 20 micrómetros se dibuja como un círculo de 12 cm, ¿qué diámetro tendría el núcleo en el dibujo?",
+    "contexto": "Vas a comparar dos escalas biológicas. Primero estima cuánto espacio ocupa el núcleo dentro de la célula.",
+    "nivel": "Inicial",
+    "unidadRespuesta": "cm",
+    "constantes": ["biologia.diametroCelulaAnimalUm", "biologia.diametroNucleoUm"],
+    "prediccion": {
+      "preguntas": [
+        {
+          "id": "estimacion",
+          "label": "Tu estimación del diámetro del núcleo",
+          "tipo": "number",
+          "unidad": "cm",
+          "min": 0.1,
+          "placeholder": "Ej: 4"
+        },
+        {
+          "id": "razonamiento",
+          "label": "¿Qué comparación visual usaste?",
+          "tipo": "textarea",
+          "minLength": 20,
+          "placeholder": "Describe tu idea: mitad, tercio, muy pequeño..."
+        }
+      ]
+    },
+    "guia": [
+      {
+        "titulo": "Compara tamaños reales",
+        "relacion": "núcleo real / célula real",
+        "operacion": "dividir para obtener una fracción",
+        "pista": "No necesitas convertir unidades: ambos tamaños reales están en micrómetros."
+      },
+      {
+        "titulo": "Lleva la fracción al dibujo",
+        "relacion": "fracción real → diámetro dibujado",
+        "operacion": "multiplicar por el diámetro del dibujo",
+        "pista": "Si el núcleo ocupa cierta parte de la célula real, ocupará esa misma parte del dibujo."
+      }
+    ],
+    "modelo": {
+      "tipo": "proporcion",
+      "expresion": "diametroNucleoDibujo = diametroDibujoCelula * diametroNucleoReal / diametroCelulaReal",
+      "variables": {
+        "diametroCelulaReal": "biologia.diametroCelulaAnimalUm",
+        "diametroNucleoReal": "biologia.diametroNucleoUm",
+        "diametroDibujoCelula": 12
+      },
+      "resultado": 3.6,
+      "tolerancia": 0.5
+    },
+    "experienciaReal": {
+      "titulo": "Modelo en papel",
+      "actividad": "Dibuja una célula de 12 cm de diámetro y luego ubica el núcleo según tu cálculo. Compáralo con tu estimación inicial: ¿lo imaginaste más grande o más chico?"
+    },
+    "funciones": {
+      "variable": "diámetro del dibujo celular",
+      "unidadVariable": "cm",
+      "salida": "diámetro del núcleo dibujado",
+      "unidadSalida": "cm",
+      "expresion": "f(x) = x · diametroNucleoReal / diametroCelulaReal",
+      "rango": { "min": 4, "max": 24, "paso": 1 }
+    }
+  }
+]

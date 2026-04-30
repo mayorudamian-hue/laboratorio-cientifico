@@ -1,0 +1,73 @@
+[
+  {
+    "id": "mapa-cuadras",
+    "titulo": "Del mapa a la caminata",
+    "pregunta": "En un mapa a escala 1:5000, dos puntos están separados por 6 cm. ¿Cuántas cuadras urbanas aproximadas separan esos puntos?",
+    "contexto": "Primero piensa en la escala del mapa: pocos centímetros pueden representar varias cuadras.",
+    "nivel": "Intermedio",
+    "unidadRespuesta": "cuadras",
+    "constantes": ["ciudad.escalaMapa", "ciudad.metrosPorCuadra"],
+    "prediccion": {
+      "preguntas": [
+        {
+          "id": "estimacion",
+          "label": "Tu estimación",
+          "tipo": "number",
+          "unidad": "cuadras",
+          "min": 1,
+          "placeholder": "Ej: 4"
+        },
+        {
+          "id": "razonamiento",
+          "label": "¿Qué imaginaste del recorrido?",
+          "tipo": "textarea",
+          "minLength": 20,
+          "placeholder": "Cuenta cómo lo visualizaste en la ciudad."
+        }
+      ]
+    },
+    "guia": [
+      {
+        "titulo": "Convierte el mapa en distancia real",
+        "relacion": "1 cm en el mapa → 5000 cm reales",
+        "operacion": "multiplicar",
+        "pista": "Empieza con los 6 cm del mapa y la escala 1:5000."
+      },
+      {
+        "titulo": "Cambia centímetros a metros",
+        "relacion": "100 cm → 1 m",
+        "operacion": "convertir unidades",
+        "pista": "Después de obtener centímetros reales, piensa cuántos metros son."
+      },
+      {
+        "titulo": "Estima cuadras",
+        "relacion": "metros reales → cuadras",
+        "operacion": "dividir por la longitud aproximada de una cuadra",
+        "pista": "Usa 100 m por cuadra como modelo simple."
+      }
+    ],
+    "modelo": {
+      "tipo": "escala",
+      "expresion": "cuadras = distanciaMapaCm * escalaMapa / 100 / metrosPorCuadra",
+      "variables": {
+        "distanciaMapaCm": 6,
+        "escalaMapa": "ciudad.escalaMapa",
+        "metrosPorCuadra": "ciudad.metrosPorCuadra"
+      },
+      "resultado": 3,
+      "tolerancia": 0.75
+    },
+    "experienciaReal": {
+      "titulo": "Caminata de verificación",
+      "actividad": "Elige un trayecto de tres cuadras reales. Mide cuánto tarda el grupo y compara si esa distancia coincide con lo que imaginaste al mirar el mapa."
+    },
+    "funciones": {
+      "variable": "distancia en el mapa",
+      "unidadVariable": "cm",
+      "salida": "cuadras aproximadas",
+      "unidadSalida": "cuadras",
+      "expresion": "f(x) = x · escalaMapa / 100 / metrosPorCuadra",
+      "rango": { "min": 1, "max": 20, "paso": 1 }
+    }
+  }
+]

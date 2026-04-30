@@ -1,0 +1,38 @@
+[
+  {
+    "id": "universo",
+    "nombre": "Escalas del universo",
+    "icono": "🌌",
+    "tema": "universo",
+    "descripcion": "Distancias, tamaños y escalas astronómicas al estilo NASA.",
+    "nivel": "Inicial a avanzado",
+    "misionesArchivo": "data/misiones/universo.json"
+  },
+  {
+    "id": "biologia",
+    "nombre": "Escalas biológicas",
+    "icono": "🧬",
+    "tema": "biologia",
+    "descripcion": "Modelos de células, organismos y proporciones invisibles.",
+    "nivel": "Inicial",
+    "misionesArchivo": "data/misiones/biologia.json"
+  },
+  {
+    "id": "ciudad",
+    "nombre": "Escalas urbanas",
+    "icono": "🏙️",
+    "tema": "ciudad",
+    "descripcion": "Comparaciones entre mapas, cuadras, recorridos y densidad.",
+    "nivel": "Inicial a intermedio",
+    "misionesArchivo": "data/misiones/ciudad.json"
+  },
+  {
+    "id": "fisica",
+    "nombre": "Velocidad y movimiento",
+    "icono": "⚡",
+    "tema": "fisica",
+    "descripcion": "Relaciones entre distancia, tiempo, velocidad y cambio.",
+    "nivel": "Intermedio",
+    "misionesArchivo": "data/misiones/fisica.json"
+  }
+]

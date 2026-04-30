@@ -1,0 +1,26 @@
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --surface-strong: #e7edf2;
+  --text: #17202a;
+  --muted: #607080;
+  --line: #ced8e1;
+  --accent: #0f6f8f;
+  --accent-strong: #0b5a75;
+  --accent-soft: #d8eef5;
+  --shadow: 0 16px 38px rgba(23, 32, 42, 0.1);
+}
+
+body {
+  background:
+    linear-gradient(90deg, rgba(15, 111, 143, 0.08) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(15, 111, 143, 0.06) 1px, transparent 1px),
+    #f4f6f8;
+  background-size: 34px 34px;
+}
+
+.theme-ciudad {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(216, 238, 245, 0.9)),
+    var(--surface);
+}

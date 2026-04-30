@@ -1,0 +1,18 @@
+{
+  "universo": {
+    "distanciaTierraLunaKm": 384400,
+    "diametroTierraKm": 12742
+  },
+  "biologia": {
+    "diametroCelulaAnimalUm": 20,
+    "diametroNucleoUm": 6
+  },
+  "ciudad": {
+    "metrosPorCuadra": 100,
+    "escalaMapa": 5000
+  },
+  "fisica": {
+    "conversionKmH_a_MS": 3.6,
+    "velocidadBicicletaUrbanaKmH": 15
+  }
+}
