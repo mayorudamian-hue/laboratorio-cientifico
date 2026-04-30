@@ -1,5 +1,6 @@
-import { canCompare, compareAnswer } from "../core/logic.js";
 import { evaluateMissionFunction, getFunctionSamples } from "../core/functions.js";
+import { formatNumber, formatScientificHtml } from "../core/formatters.js";
+import { canCompare, compareAnswer } from "../core/logic.js";
 import { getActiveMission, getActiveModule, getMissionProgress, setMissionProgress } from "../state.js";
 import { pageHeader, stepNav } from "../ui/components.js";
 import { dispatchProgressChange, dispatchTheme, render } from "../ui/render.js";
@@ -56,14 +57,17 @@ function comparisonMarkup(module, mission, progress) {
       <article class="result-card">
         <span>Respuesta del estudiante</span>
         <strong>${formatNumber(comparison.estimate)} ${mission.unidadRespuesta}</strong>
+        ${scientificLine(comparison.estimate, mission.unidadRespuesta)}
       </article>
       <article class="result-card correct">
         <span>Modelo matemático</span>
         <strong>${formatNumber(comparison.correct)} ${mission.unidadRespuesta}</strong>
+        ${scientificLine(comparison.correct, mission.unidadRespuesta)}
       </article>
       <article class="result-card">
         <span>Diferencia numérica</span>
         <strong>${formatNumber(comparison.absoluteDifference)} ${mission.unidadRespuesta}</strong>
+        ${scientificLine(comparison.absoluteDifference, mission.unidadRespuesta)}
       </article>
     </section>
 
@@ -86,6 +90,7 @@ function comparisonMarkup(module, mission, progress) {
       <div class="function-readout">
         <span>${mission.funciones.salida}</span>
         <strong><span id="function-output">${formatNumber(functionOutput)}</span> ${mission.funciones.unidadSalida}</strong>
+        ${scientificLine(functionOutput, mission.funciones.unidadSalida)}
       </div>
       <div class="sample-strip">
         ${samples.slice(0, 8).map((sample) => `<span>${sample.input} → ${sample.output}</span>`).join("")}
@@ -99,6 +104,6 @@ function comparisonMarkup(module, mission, progress) {
   `;
 }
 
-function formatNumber(value) {
-  return new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2 }).format(value);
+function scientificLine(value, unit) {
+  return `<small class="scientific-line">${formatScientificHtml(value)} ${unit}</small>`;
 }

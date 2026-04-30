@@ -53,6 +53,7 @@
 .dashboard-panel,
 .panel,
 .side-panel,
+.helper-panel,
 .mission-card,
 .module-card,
 .result-card,
@@ -67,6 +68,7 @@
 .dashboard-panel,
 .panel,
 .side-panel,
+.helper-panel,
 .mission-card,
 .real-world-panel {
   padding: 1rem;
@@ -244,6 +246,15 @@
   padding: 1rem;
 }
 
+.guide-step-content {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.guide-step-content p {
+  margin: 0;
+}
+
 .hint-box,
 .reflection-box {
   padding: 0.8rem;
@@ -252,6 +263,104 @@
   background: var(--surface-strong);
   color: var(--text);
   line-height: 1.6;
+}
+
+.note-cell {
+  display: grid;
+  gap: 0.45rem;
+  font-weight: 800;
+}
+
+.note-cell textarea {
+  width: 100%;
+  min-height: 112px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 31px,
+      color-mix(in srgb, var(--line) 55%, transparent) 32px
+    ),
+    var(--surface);
+  color: var(--text);
+  font-weight: 500;
+  line-height: 2;
+  padding: 0.7rem;
+  resize: vertical;
+}
+
+.note-cell textarea:focus {
+  outline: 3px solid var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.helper-panel {
+  align-self: start;
+}
+
+.helper-panel h2 {
+  margin-bottom: 0.85rem;
+}
+
+.converter-list {
+  display: grid;
+  gap: 0.7rem;
+  margin-bottom: 0.9rem;
+}
+
+.converter-card {
+  display: grid;
+  gap: 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-strong);
+  padding: 0.75rem;
+  font-weight: 800;
+}
+
+.converter-card input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  padding: 0.65rem;
+}
+
+.converter-card input:focus {
+  outline: 3px solid var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.converter-card small,
+.converter-card output {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.converter-card output {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.helper-group {
+  border-top: 1px solid var(--line);
+  padding-top: 0.85rem;
+}
+
+.helper-group + .helper-group {
+  margin-top: 0.85rem;
+}
+
+.helper-group ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+  line-height: 1.5;
 }
 
 .result-card {
@@ -270,6 +379,14 @@
 .function-readout strong {
   font-size: 1.8rem;
   line-height: 1;
+}
+
+.scientific-line {
+  display: block;
+  margin-top: 0.55rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 800;
 }
 
 .result-card.correct {

@@ -73,6 +73,7 @@
 
 .lab-dashboard,
 .workbench,
+.guide-workspace,
 .comparison-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -131,6 +132,11 @@
 
   .workbench {
     grid-template-columns: minmax(0, 1fr) 280px;
+  }
+
+  .guide-workspace {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
   }
 
   .module-grid,

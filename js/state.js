@@ -25,6 +25,7 @@ export function getMissionProgress(moduleId, missionId) {
   return state.progress[key] || {
     prediction: {},
     guideStepsViewed: [],
+    guideNotes: {},
     guideCompleted: false,
     comparisonViewed: false,
     functionValue: null
